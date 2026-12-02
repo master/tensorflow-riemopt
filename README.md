@@ -67,6 +67,7 @@ v_ = S.transp(x, y, v)
 ### Manifolds
 
  - `manifolds.Cholesky` - manifold of lower triangular matrices with positive diagonal elements
+ - `manifolds.DoublyStochastic` - manifold of doubly stochastic matrices endowed with the Fisher information metric
  - `manifolds.Euclidean` - unconstrained manifold with the Euclidean metric
  - `manifolds.Grassmannian` - manifold of `p`-dimensional linear subspaces of the `n`-dimensional space
  - `manifolds.Hyperboloid` - manifold of `n`-dimensional hyperbolic space embedded in the `n+1`-dimensional Minkowski space
