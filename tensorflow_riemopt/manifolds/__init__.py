@@ -1,4 +1,5 @@
 from tensorflow_riemopt.manifolds.cholesky import Cholesky
+from tensorflow_riemopt.manifolds.doubly_stochastic import DoublyStochastic
 from tensorflow_riemopt.manifolds.euclidean import Euclidean
 from tensorflow_riemopt.manifolds.grassmannian import Grassmannian
 from tensorflow_riemopt.manifolds.hyperboloid import Hyperboloid
@@ -16,6 +17,7 @@ from tensorflow_riemopt.manifolds.symmetric_positive import SPDLogEuclidean
 
 __all__ = [
     "Cholesky",
+    "DoublyStochastic",
     "Euclidean",
     "Grassmannian",
     "Hyperboloid",
