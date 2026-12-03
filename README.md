@@ -74,6 +74,7 @@ v_ = S.transp(x, y, v)
  - `manifolds.Poincare` - the Poincaré ball model of the hyperbolic space
  - `manifolds.Product` - Cartesian product of manifolds
  - `manifolds.SPDAffineInvariant` - manifold of symmetric positive definite (SPD) matrices endowed with the affine-invariant metric
+ - `manifolds.SPDBuresWasserstein` - SPD manifold with the Bures-Wasserstein metric
  - `manifolds.SPDLogCholesky` - SPD manifold with the Log-Cholesky metric
  - `manifolds.SPDLogEuclidean` - SPD manifold with the Log-Euclidean metric
  - `manifolds.SpecialOrthogonal` - manifold of rotation matrices

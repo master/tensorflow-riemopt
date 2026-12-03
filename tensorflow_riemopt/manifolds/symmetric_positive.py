@@ -301,3 +301,69 @@ class SPDLogCholesky(_SymmetricPositiveDefinite):
         y_chol = self.to_cholesky(y)
         pairmean_chol = self._cholesky.pairmean(x_chol, y_chol)
         return self.from_cholesky(pairmean_chol)
+
+
+@tf.keras.utils.register_keras_serializable(package="tensorflow_riemopt")
+class SPDBuresWasserstein(_SymmetricPositiveDefinite):
+    """Manifold of symmetric positive definite matrices endowed with the
+    Bures-Wasserstein metric.
+
+    Bhatia, Rajendra, Tanvi Jain, and Yongdo Lim. "On the Bures-Wasserstein
+    distance between positive definite matrices." Expositiones Mathematicae
+    37.2 (2019): 165-191.
+
+    Han, Andi, Bamdev Mishra, Pratik Jawanpuria, and Junbin Gao. "On
+    Riemannian optimization over positive definite matrices with the
+    Bures-Wasserstein geometry." Advances in Neural Information Processing
+    Systems 34 (2021): 8940-8953.
+
+    """
+
+    name = "Bures-Wasserstein SPD"
+
+    def dist(self, x, y, keepdims=False):
+        x_sqrt = tf.linalg.sqrtm(x)
+        cross_sqrt = tf.linalg.sqrtm(x_sqrt @ y @ x_sqrt)
+        traces = (
+            tf.linalg.trace(x)
+            + tf.linalg.trace(y)
+            - 2.0 * tf.linalg.trace(cross_sqrt)
+        )
+        dist = tf.sqrt(tf.maximum(traces, 0.0))
+        return dist[..., tf.newaxis, tf.newaxis] if keepdims else dist
+
+    def _lyapunov(self, x, u):
+        e, v = tf.linalg.eigh(x)
+        v_t = utils.transposem(v)
+        e = tf.expand_dims(e, -2)
+        s = utils.transposem(tf.ones_like(e)) @ e
+        denom = utils.transposem(s) + s
+        return v @ (v_t @ u @ v / denom) @ v_t
+
+    def inner(self, x, u, v, keepdims=False):
+        lyap_u = self._lyapunov(x, u)
+        return 0.5 * tf.reduce_sum(lyap_u * v, axis=[-2, -1], keepdims=keepdims)
+
+    def egrad2rgrad(self, x, u):
+        u_sym = self.proju(x, u)
+        return 2.0 * (x @ u_sym + u_sym @ x)
+
+    def exp(self, x, u):
+        lyap = self._lyapunov(x, u)
+        return self.proju(x, x + u + lyap @ x @ lyap)
+
+    retr = exp
+
+    def log(self, x, y):
+        x_sqrt = tf.linalg.sqrtm(x)
+        x_sqrt_inv = tf.linalg.inv(x_sqrt)
+        cross_sqrt = tf.linalg.sqrtm(x_sqrt @ y @ x_sqrt)
+        t = x_sqrt_inv @ cross_sqrt @ x_sqrt_inv
+        return t @ x + x @ t - 2.0 * x
+
+    def transp(self, x, y, v):
+        return self.proju(y, v)
+
+    def geodesic(self, x, u, t):
+        lyap = t * self._lyapunov(x, u)
+        return self.proju(x, x + t * u + lyap @ x @ lyap)

@@ -12,6 +12,7 @@ from tensorflow_riemopt.manifolds.stiefel import StiefelCanonical
 from tensorflow_riemopt.manifolds.stiefel import StiefelCayley
 from tensorflow_riemopt.manifolds.stiefel import StiefelEuclidean
 from tensorflow_riemopt.manifolds.symmetric_positive import SPDAffineInvariant
+from tensorflow_riemopt.manifolds.symmetric_positive import SPDBuresWasserstein
 from tensorflow_riemopt.manifolds.symmetric_positive import SPDLogCholesky
 from tensorflow_riemopt.manifolds.symmetric_positive import SPDLogEuclidean
 
@@ -25,6 +26,7 @@ __all__ = [
     "Poincare",
     "Product",
     "SPDAffineInvariant",
+    "SPDBuresWasserstein",
     "SPDLogCholesky",
     "SPDLogEuclidean",
     "SpecialOrthogonal",
